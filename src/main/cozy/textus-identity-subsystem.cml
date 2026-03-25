@@ -1,0 +1,8 @@
+subsystem textus-identity
+
+package org.simplemodeling.textus.identity
+
+description Minimal Textus Identity subsystem descriptor.
+
+component textus-user-account
+coordinate org.simplemodeling.car:textus-user-account:0.1.0
