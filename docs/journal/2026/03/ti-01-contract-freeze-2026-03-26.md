@@ -52,12 +52,14 @@ one Subsystem descriptor that references one Component.
 ### Resolution requirements
 
 - Normal resolution is repository-based CAR acquisition.
-- The design target repository class is a component repository such as
-  `simplemodeling.org/car`.
+- The design target repository class is a remote component repository such as
+  `component.simplemodeling.org`.
 - Development-time execution may override the repository lookup through an
   explicit external parameter pointing to a development CAR source/location.
 - The development override is operational configuration, not part of the
   subsystem identity itself.
+- Local `component.d` placement is allowed only as a development/test
+  repository fixture.
 
 ## Packaging Policy
 
@@ -66,18 +68,20 @@ one Subsystem descriptor that references one Component.
 - A single descriptor file in the SAR is the expected minimal form unless
   runtime constraints require additional metadata files.
 - CAR bundling inside SAR is not required for the current contract.
+- The intended steady-state distribution shape is a versioned subsystem
+  artifact such as `textus-identity-1.0.2`.
 
 ## Canonical Declaration Example
 
 The canonical executable example is
-`src/main/cozy/textus-identity-subsystem.cml`.
+`subsystem-descriptor.yaml`.
 
 It expresses:
 
 - minimal subsystem identity
 - explicit single-component dependency on `textus-user-account`
 - versioned component reference
-- descriptor-first subsystem realization
+- descriptor-first subsystem realization without CML
 
 ## Invalid Cases
 
@@ -88,9 +92,11 @@ The following are invalid under TI-01:
 2. Expanding the current minimal slice to multiple Components.
 3. Hardcoding only local development directories as the steady-state component
    resolution model.
-4. Requiring bundled CAR contents inside SAR for the minimal shape without a
+4. Treating local `component.d` placement as the production distribution
+   contract.
+5. Requiring bundled CAR contents inside SAR for the minimal shape without a
    confirmed runtime constraint.
-5. Treating provider/session/token features as required for the minimal
+6. Treating provider/session/token features as required for the minimal
    subsystem realization.
 
 ## TI-02 Handoff
@@ -98,4 +104,7 @@ The following are invalid under TI-01:
 TI-02 should implement the runtime path that loads the descriptor/SAR,
 resolves the versioned `textus-user-account` CAR through repository or
 development override, and exposes the resulting single-component subsystem
-deterministically through runtime introspection.
+deterministically through runtime introspection. In the current slice, local
+verification may stage artifacts in `component.d`, but runtime startup should
+name the target subsystem explicitly. The long-term target is versioned
+subsystem acquisition from a remote component repository.

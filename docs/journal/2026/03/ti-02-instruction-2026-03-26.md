@@ -48,7 +48,7 @@ grammar/packaging/runtime capabilities.
 Assume the following TI-01 artifacts are present and authoritative:
 
 - `/Users/asami/src/dev2026/textus-identity/docs/journal/2026/03/ti-01-contract-freeze-2026-03-26.md`
-- `/Users/asami/src/dev2026/textus-identity/src/main/cozy/textus-identity-subsystem.cml`
+- `/Users/asami/src/dev2026/textus-identity/subsystem-descriptor.yaml`
 
 If implementation reveals a mismatch between the frozen contract and runtime
 feasibility, report the exact gap first and keep any contract change minimal
@@ -104,7 +104,7 @@ and explicit.
 
 `textus-identity`:
 
-- `/Users/asami/src/dev2026/textus-identity/src/main/cozy/textus-identity-subsystem.cml`
+- `/Users/asami/src/dev2026/textus-identity/subsystem-descriptor.yaml`
 - `/Users/asami/src/dev2026/textus-identity/src/main/scala/...` if subsystem
   bootstrap/factory classes are needed
 - `/Users/asami/src/dev2026/textus-identity/build.sbt` if project wiring is

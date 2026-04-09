@@ -15,7 +15,7 @@ one Component: `textus-user-account`.
 The implementation goal is not broad identity orchestration yet. The goal is
 to establish the minimal Subsystem model and runtime connection path:
 
-1. define the Subsystem in CML
+1. define the Subsystem in a descriptor file
 2. declare `textus-user-account` as the used Component
 3. connect that descriptor to CNCF
 4. make the resulting Subsystem distributable as the smallest SAR shape
@@ -51,8 +51,13 @@ The design authority for this slice is:
 - the initial SAR shape is expected to contain only one descriptor file
 - the referenced Component is identified as a versioned CAR artifact
 - runtime resolution supports both:
-  - repository-based CAR acquisition for normal use
+  - repository-based artifact acquisition for normal use
   - external development parameter override for in-progress CAR use
+- the steady-state distribution target is a versioned subsystem artifact such
+  as `textus-identity-1.0.2` resolved from a remote component repository
+- local `component.d` staging is a development/test repository fixture only
+- in the current slice, subsystem startup may explicitly name the target
+  subsystem instead of relying on repository auto-selection
 
 ## Reuse Policy
 
@@ -72,7 +77,7 @@ been narrowed.
 ## In-Scope
 
 1. Minimal Subsystem descriptor design
-- Define the smallest valid CML/descriptor for `textus-identity`.
+- Define the smallest valid subsystem descriptor for `textus-identity`.
 - Ensure it names exactly one used Component: `textus-user-account`.
 
 2. SAR descriptor packaging
@@ -86,13 +91,16 @@ been narrowed.
 
 4. Development override path
 - Define and implement the external parameter that points runtime to a
-  development CAR source/location.
+  development CAR or SAR source/location.
 - Keep the override mechanism outside the descriptor's core identity.
 - Document precedence between development override and repository resolution.
 
 5. CNCF runtime hookup
 - Make CNCF load the minimal Subsystem descriptor and resolve the referenced
   Component through the coordinate/override model.
+- Allow local verification with artifacts staged in `component.d`.
+- In the current slice, allow subsystem startup to be driven by explicit
+  subsystem name or descriptor selection.
 - Ensure resulting Subsystem introspection shows the resolved component
   membership deterministically.
 
@@ -112,12 +120,14 @@ been narrowed.
 - Bundling all dependent CARs into SAR unless the runtime forces it.
 - Broad repository protocol/security implementation beyond minimal lookup
   requirements for this slice.
+- Full automatic selection of the latest matching versioned subsystem artifact
+  from a remote component repository.
 
 ## Suggested File Targets
 
 `textus-identity`:
 
-- `/Users/asami/src/dev2026/textus-identity/src/main/cozy/textus-identity-subsystem.cml`
+- `/Users/asami/src/dev2026/textus-identity/subsystem-descriptor.yaml`
 - `/Users/asami/src/dev2026/textus-identity/src/main/resources/...` if a
   minimal runtime descriptor/config is needed
 - `/Users/asami/src/dev2026/textus-identity/build.sbt` if SAR packaging or
@@ -137,12 +147,12 @@ been narrowed.
 
 ## Required Deliverables
 
-1. Minimal `textus-identity` Subsystem descriptor in CML.
+1. Minimal `textus-identity` Subsystem descriptor.
 2. Frozen declaration that `textus-user-account` is the sole used Component in
    this slice.
 3. Defined CAR coordinate contract for that Component reference.
 4. Defined and implemented external development override parameter for CAR
-   acquisition.
+   or SAR acquisition.
 5. CNCF runtime path that loads the descriptor and resolves the referenced
    Component.
 6. Focused validation results with exact commands.
@@ -168,8 +178,8 @@ TI-02 revised is DONE when:
    `textus-user-account`.
 3. The Component reference is expressed as a versioned CAR contract.
 4. CNCF can connect the descriptor to actual Component loading.
-5. An external development override parameter can redirect CAR acquisition for
-   in-progress development use.
+5. An external development override parameter can redirect CAR or SAR
+   acquisition for in-progress development use.
 6. The resulting Subsystem structure is visible and deterministic in runtime
    introspection.
 7. Phase 10 docs reflect TI-02 completion consistently.

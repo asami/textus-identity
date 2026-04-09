@@ -1,11 +1,23 @@
+import org.goldenport.cozy.CozyPlugin.autoImport._
+
 ThisBuild / organization := "org.textus"
 ThisBuild / version := "0.1.0-SNAPSHOT"
 
 lazy val root = (project in file("."))
+  .enablePlugins(org.goldenport.cozy.CozyPlugin)
   .settings(
+    Global / excludeLintKeys += cozyPackaging,
     name := "textus-identity",
     scalaVersion := "3.3.7",
     scalacOptions ++= Seq("-deprecation", "-feature", "-unchecked"),
+    cozyPackaging := "sar",
+    cozySourceDir := baseDirectory.value,
+    cozySarName := s"${moduleName.value}-${version.value}",
+    cozyManifestMetadata ++= Map(
+      "subsystem" -> "textus-identity",
+      "boundedContext" -> "identity",
+      "component" -> "textus-user-account"
+    ),
     resolvers ++= Seq(
       Resolver.defaultLocal,
       Resolver.mavenLocal,
